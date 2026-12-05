@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#12251f">
+  <meta name="description" content="Construye tu propia vida en Cuba. Un simulador de vida para jugar sin conexión.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Cubita Life Offline</title>
+</head>
+<body>
+  <main id="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">CL</div>
+        <div><strong>Cubita Life</strong><small>OFFLINE · V 0.1</small></div>
+      </div>
+      <div class="top-stats">
+        <div class="stat"><span>💵</span><b id="money">250</b><small>CUP</small></div>
+        <div class="stat"><span>⚡</span><b id="energy">85</b><small>%</small></div>
+      </div>
+      <button class="icon-btn" id="menu-btn" aria-label="Abrir menú">☰</button>
+    </header>
+
+    <section class="game-area">
+      <div class="zone-label"><span class="live-dot"></span><span id="zone-name">Barrio Alegre</span><small id="day-label">DÍA 1 · 08:00</small></div>
+      <canvas id="world" aria-label="Mundo del juego"></canvas>
+      <div class="world-hint" id="world-hint">Explora tu barrio. Acércate a los lugares para interactuar.</div>
+      <div class="interaction" id="interaction">
+        <div><strong id="interaction-title">Lugar</strong><small id="interaction-desc">Descripción</small></div>
+        <button id="interact-btn">Interactuar</button>
+      </div>
+      <div class="zone-switcher">
+        <button id="prev-zone" aria-label="Zona anterior">‹</button>
+        <span id="zone-count">1 / 3</span>
+        <button id="next-zone" aria-label="Zona siguiente">›</button>
+      </div>
+      <div class="dpad" aria-label="Controles de movimiento">
+        <button class="dpad-up" data-dir="up">▲</button>
+        <button class="dpad-left" data-dir="left">◀</button>
+        <button class="dpad-down" data-dir="down">▼</button>
+        <button class="dpad-right" data-dir="right">▶</button>
+      </div>
+    </section>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-panel="home"><span>⌂</span><small>Ciudad</small></button>
+      <button class="nav-item" data-panel="character"><span>◉</span><small>Personaje</small></button>
+      <button class="nav-item" data-panel="inventory"><span>▤</span><small>Inventario</small></button>
+      <button class="nav-item" data-panel="tasks"><span>☆</span><small>Misiones</small></button>
+    </nav>
+  </main>
+
+  <div class="modal-backdrop" id="modal-backdrop">
+    <section class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

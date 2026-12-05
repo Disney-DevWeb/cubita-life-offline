@@ -1,0 +1,19 @@
+{
+  "name": "Cubita Life Offline",
+  "short_name": "Cubita Life",
+  "description": "Construye tu propia vida en Cuba, sin conexión.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101b18",
+  "theme_color": "#12251f",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
